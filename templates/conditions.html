@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+    <nav>
+    <div class="logo">
+
+        CrashSafe VIC
+
+    </div>
+    <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/mission">Mission</a></li>
+        <li><a href="/conditions">Crash Conditions</a></li>
+        <li><a href="/injuries">Crash Injuries</a></li>
+    </ul>
+</nav>
+<head>
+    <title>Crash Conditions</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Crash Conditions</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Condition Type</th>
+                <th>Specific Value</th>
+                <th>Year</th>
+                <th>Crash Count</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in crashes %}
+                <tr>
+                    <td>{{ row[0] }}</td>
+                    <td>{{ row[1] }}</td>
+                    <td>{{ row[2] }}</td>
+                    <td>{{ row[3] }}</td>
+                    <td>{{ row[4] }}</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mission</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="logo">
+            CrashSafe VIC
+        </div>
+        <ul>
+            <li><a href="/">Home</a></li>
+            <li><a href="/mission">Mission</a></li>
+            <li><a href="/conditions">Crash Conditions</a></li>
+            <li><a href="/injuries">Crash Injuries</a></li>
+        </ul>
+    </nav>
+
+    <div class="hero">
+        <h2>{{ mission["title"] }}</h2>
+        <p>{{ mission["mission_text"] }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Persona: {{ persona["persona_name"] }}</h2>
+        <p>Age: {{ persona["persona_age"] }}</p>
+        <p>Gender: {{ persona["persona_gender"] }}</p>
+        <p>Race: {{ persona["persona_race"] }}</p>
+        <p>{{ persona["persona_info"] }}</p>
+        <p>Needs: {{ persona["persona_needs"] }}</p>
+        <p>Goals: {{ persona["persona_goals"] }}</p>
+        <p>Skills: {{ persona["persona_skills"] }}</p>
+    </div>
+
+    <div class="card">
+        <h2>Team Member: {{ team_member["member_name"] }}</h2>
+        <p>ID: {{ team_member["member_id"] }}</p>
+    </div>
+</body>
+</html>
+
