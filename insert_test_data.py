@@ -51,5 +51,30 @@ c.execute(
     """,
     ("Joey El Ali", "s4245157")
 )
+
+c.execute(
+    """
+    INSERT INTO injuries
+    (year, injuries, fatalities, accidents)
+    VALUES (?,?,?,?)
+    """,
+    (2023, 1250, 210, 3400)
+)
+c.execute(
+    """
+    INSERT INTO injuries
+    (year, injuries, fatalities, accidents)
+    VALUES (?,?,?,?)
+    """,
+    (2022, 1180, 195, 3200)
+)
+c.execute(
+    """
+    INSERT INTO injuries
+    (year, injuries, fatalities, accidents)
+    VALUES (?,?,?,?)
+    """,
+    (2021, 1020, 180, 2800)
+)
 conn.commit()
 conn.close()

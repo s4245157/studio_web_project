@@ -50,6 +50,16 @@ CREATE TABLE IF NOT EXISTS team_info (
 
 """)
 
+c.execute("""
+
+CREATE TABLE injuries (
+    year INTEGER,
+    injuries INTEGER,
+    fatalities INTEGER,
+    accidents INTEGER
+)
+""")
+
 conn.commit()
 conn.close()
 print("Database setup complete.")

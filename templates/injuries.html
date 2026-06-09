@@ -1,94 +1,162 @@
 <!DOCTYPE html>
+
 <html>
-    <nav>
-    <div class="logo">
-
-        CrashSafe VIC
-
-    </div>
-    <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/mission">Mission</a></li>
-        <li><a href="/conditions">Crash Conditions</a></li>
-        <li><a href="/injuries">Crash Injuries</a></li>
-    </ul>
-</nav>
 <head>
     <title>Injuries</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 
+<body>
+
+<nav>
+    <div class="logo">
+        CrashSafe VIC
+    </div>
 
 
-<section class = "hero">
+<ul>
+    <li><a href="/">Home</a></li>
+    <li><a href="/mission">Mission</a></li>
+    <li><a href="/conditions">Crash Conditions</a></li>
+    <li><a href="/injuries">Crash Injuries</a></li>
+</ul>
+
+
+</nav>
+
+<section class="hero">
     <h1>Injuries and People Involved</h1>
 
-    <p>
 
-        Explore how crashes affect people across victoria
-    </p>
+<p>
+    Explore how crashes affect people across Victoria
+</p>
+
+
 </section>
 
-<section class = "filters">
+<section class="filters">
     <h2>Filter Data</h2>
 
-    <select>
-        <option> All Years</option>
-        <option> 2023</option>
-        <option> 2022</option>
-        <option> 2021</option>
+
+<form method="GET">
+
+    <label for="year">Year:</label>
+    <select name="year" id="year">
+        <option value="">All Years</option>
+        <option value="2023">2023</option>
+        <option value="2022">2022</option>
+        <option value="2021">2021</option>
     </select>
-</section>
 
-<section class = "stats">
-    <div class = "card">
+    <label for="sort">Sort By:</label>
+    <select name="sort" id="sort">
+        <option value="accidents">Most Accidents</option>
+        <option value="fatalities">Most Fatalities</option>
+        <option value="injuries">Most Injuries</option>
+    </select>
 
-        <h2>####</h2>
-        <p>Total Incidents</p>
+    <button type="submit">Apply</button>
+    
 
-    </div>
+</form>
 
-    <div class = "card">
-        <h2>####</h2>
-        <p>Hospitalisations</p>
-    </div>
+<section class="info">
+    <h2>Filtered Results</h2>
 
-    <div class = "card">
-        <h2>####</h2>
-        <p>Most affected age group</p>
-    </div>
-</section>
-
-<section class = "info">
-    <h2>Injury Statistics</h2>
+    {% if results %}
     <table border="1">
-
         <tr>
-
             <th>Year</th>
             <th>Injuries</th>
             <th>Fatalities</th>
-
+            <th>Accidents</th>
         </tr>
 
+        {% for row in results %}
         <tr>
-
-            <td>2023</td>
-            <td>####</td>
-            <td>####</td>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
         </tr>
-
+        {% endfor %}
     </table>
+
+    {% else %}
+        <p>No results found for this filter.</p>
+    {% endif %}
+</section>
 
 </section>
 
-<section class = "info">
-    <h2>Graph Area
+<section class="stats">
+    <div class="card">
+        <h2>####</h2>
+        <p>Total Incidents</p>
+    </div>
 
-        <p>
-            Injury graph will be displayed here
-        </p>
-    </h2>
+
+<div class="card">
+    <h2>####</h2>
+    <p>Hospitalisations</p>
+</div>
+
+<div class="card">
+    <h2>####</h2>
+    <p>Most affected age group</p>
+</div>
+
+
+</section>
+
+<section class="info">
+    <h2>Injury Statistics</h2>
+
+
+<table border="1">
+    <tr>
+        <th>Year</th>
+        <th>Injuries</th>
+        <th>Fatalities</th>
+        <th>Accidents</th>
+    </tr>
+
+    {% for row in results %}
+    <tr>
+        <td>{{ row[0] }}</td>
+        <td>{{ row[1] }}</td>
+        <td>{{ row[2] }}</td>
+        <td>{{ row[3] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+
+</section>
+
+<section class="info">
+    <h2>Years with Most Accidents</h2>
+
+
+<ol>
+    {% for row in results %}
+    <li>{{ row[0] }} - {{ row[3] }} accidents</li>
+    {% endfor %}
+</ol>
+
+
+</section>
+
+<section class="info">
+    <h2>Graph Area</h2>
+
+
+<p>
+    Injury graph will be displayed here
+</p>
+
+
 </section>
 
 </body>

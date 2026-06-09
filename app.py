@@ -1,5 +1,5 @@
 import sqlite3
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 
 app = Flask(__name__)
 
@@ -82,6 +82,52 @@ def conditions():
 @app.route('/injuries')
 def injuries():
 
-    return render_template('Injuries.html')
+    sort = request.args.get("sort", "accidents")
+    year = request.args.get("year")
 
-app.run(debug=True)
+    allowed_sorts = [
+        "accidents",
+        "fatalities",
+        "injuries"
+    ]
+
+    if sort not in allowed_sorts:
+        sort = "accidents"
+
+    conn = sqlite3.connect("database.db")
+    cursor = conn.cursor()
+
+    if year:
+
+        query = f"""
+            SELECT year, injuries, fatalities, accidents
+            FROM injuries
+            WHERE year = ?
+            ORDER BY {sort} DESC
+        """
+
+        cursor.execute(query, (year,))
+
+    else:
+
+        query = f"""
+            SELECT year, injuries, fatalities, accidents
+            FROM injuries
+            ORDER BY {sort} DESC
+        """
+
+        cursor.execute(query)
+
+    results = cursor.fetchall()
+    print(results)
+    conn.close()
+
+    return render_template(
+        'injuries.html',
+        results=results,
+        selected_year=year,
+        selected_sort=sort
+    )
+
+if __name__ == '__main__':
+    app.run(debug=True)
